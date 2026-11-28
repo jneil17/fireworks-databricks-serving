@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fireworks model governed on Unity Catalog</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #F9F7F5; }
+  svg { display: block; }
+  text { font-kerning: normal; }
+  .eyebrow { font-family: 'DM Mono', Consolas, monospace; font-size: 11px;
+             letter-spacing: 1.8px; fill: #706666; }
+  .eyebrow-dark { fill: #4D0F31; }
+  .eyebrow-ash { fill: #C9C2C2; }
+  .title  { font-family: 'ABC Monument Grotesk', Inter, Arial, sans-serif;
+            font-size: 18px; font-weight: 500; fill: #280016; }
+  .title-ash { fill: #F4F0EC; }
+  .body   { font-family: 'ABC Monument Grotesk', Inter, Arial, sans-serif;
+            font-size: 13px; fill: #706666; }
+  .body-ember { fill: #280016; }
+  .body-ash { fill: #C9C2C2; }
+  .mono   { font-family: 'DM Mono', Consolas, monospace; font-size: 11px;
+            fill: #706666; }
+  .mono-ember { fill: #280016; }
+  .mono-ash { fill: #C9C2C2; }
+  .headline { font-family: 'Sharp Serif Text', Georgia, serif; font-size: 31px;
+              fill: #280016; }
+  .edge-label { font-family: 'DM Mono', Consolas, monospace; font-size: 11px;
+                fill: #706666; }
+  .region { font-family: 'DM Mono', Consolas, monospace; font-size: 10.5px;
+            letter-spacing: 2.2px; fill: #706666; }
+  .card { fill: #FFFFFF; stroke: #E2DDD8; stroke-width: 1; }
+</style>
+</head>
+<body>
+<svg width="3200" height="1320" viewBox="0 0 1600 660" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowFlare" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FF0073"/>
+    </marker>
+    <marker id="arrowAsh" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#BDB6AF"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="660" fill="#F9F7F5"/>
+
+  <!-- Title block -->
+  <text class="eyebrow" x="40" y="54">ARCHITECTURE / REQUEST PATH</text>
+  <text class="headline" x="40" y="96">Your Fireworks model, governed on Unity Catalog</text>
+
+  <!-- Region divider: Databricks | Fireworks -->
+  <line x1="1230" y1="146" x2="1230" y2="610" stroke="#E2DDD8" stroke-width="1"/>
+  <text class="region" x="40" y="160">DATABRICKS UNITY CATALOG</text>
+  <text class="region" x="1290" y="160">FIREWORKS</text>
+
+  <!-- ============ Top row: request path, left to right ============ -->
+
+  <!-- Caller -->
+  <rect class="card" x="40" y="180" width="250" height="190" rx="12"/>
+  <text class="eyebrow" x="64" y="214">CALLER</text>
+  <text class="title"  x="64" y="244">Apps, agents, notebooks</text>
+  <text class="body"   x="64" y="278">OpenAI-compatible client</text>
+  <text class="body"   x="64" y="299">Databricks token only</text>
+  <text class="mono"   x="64" y="331">/ai-gateway/openai</text>
+  <text class="mono"   x="64" y="349">or /ai-gateway/mlflow</text>
+
+  <!-- Unity Gateway model service -->
+  <rect x="410" y="180" width="300" height="190" rx="12" fill="#FFC0E7"/>
+  <text class="eyebrow eyebrow-dark" x="434" y="214">UNITY GATEWAY</text>
+  <text class="title"  x="434" y="244">Model service</text>
+  <text class="body body-ember" x="434" y="278">EXECUTE permission check</text>
+  <text class="body body-ember" x="434" y="299">Rate limit: 60 req/min</text>
+  <text class="body body-ember" x="434" y="320">Logs every request</text>
+
+  <!-- Model provider service -->
+  <rect class="card" x="830" y="180" width="300" height="190" rx="12"/>
+  <text class="eyebrow" x="854" y="214">PROVIDER SERVICE</text>
+  <text class="title"  x="854" y="244">Model provider service</text>
+  <text class="body"   x="854" y="278">Custom, OpenAI-compatible</text>
+  <text class="body"   x="854" y="299">Holds the Fireworks key</text>
+  <text class="mono"   x="854" y="331">base_url .../chat/completions</text>
+
+  <!-- Fireworks serverless model -->
+  <rect x="1290" y="180" width="270" height="190" rx="12" fill="#280016"/>
+  <g transform="translate(1314 202) scale(0.05)">
+    <path fill="#fff" d="M598.57,0l-106.07,256.46c-32.72,79.11-86.28,79.11-118.99,0L267.43,0h87.73c7.61,28.53,77.84,257.49,77.84,257.49,0,0,69.4-225.83,77.85-257.49h87.72ZM126.94,93.99l-33.53,81.06c23.45,17.94,208.18,170.36,208.18,170.36,0,0-235.2-22.2-267.69-26.5L.35,399.98l277.53.02c85.61,0,106.08-49.48,45.49-109.95L126.94,93.99ZM832.11,318.92c-32.49,4.3-267.69,26.5-267.69,26.5,0,0,184.72-152.42,208.18-170.36l-33.53-81.06-196.43,196.05c-60.59,60.47-40.12,109.96,45.49,109.95l277.53-.02-33.53-81.06Z"/>
+  </g>
+  <text class="eyebrow eyebrow-ash" x="1372" y="218">SERVERLESS MODEL</text>
+  <text class="title title-ash"  x="1314" y="248">Fireworks model</text>
+  <text class="body body-ash" x="1314" y="282">No deployment to manage</text>
+  <text class="body body-ash" x="1314" y="303">Per-token billing</text>
+
+  <!-- Request path -->
+  <line x1="296" y1="275" x2="400" y2="275" stroke="#FF0073" stroke-width="2.5" marker-end="url(#arrowFlare)"/>
+  <line x1="716" y1="275" x2="820" y2="275" stroke="#FF0073" stroke-width="2.5" marker-end="url(#arrowFlare)"/>
+  <line x1="1136" y1="275" x2="1280" y2="275" stroke="#FF0073" stroke-width="2.5" marker-end="url(#arrowFlare)"/>
+
+  <!-- ============ Bottom row: what the gateway writes ============ -->
+
+  <!-- Inference table (data, Glow tint) -->
+  <rect x="380" y="460" width="280" height="150" rx="12" fill="#FDD9CE"/>
+  <text class="eyebrow eyebrow-dark" x="404" y="492">OBSERVE</text>
+  <text class="title" x="404" y="521">Inference table</text>
+  <text class="mono mono-ember" x="404" y="549">&lt;catalog&gt;.&lt;schema&gt;.&lt;service&gt;_payload</text>
+  <text class="body" x="404" y="576">Request, response, requester,</text>
+  <text class="body" x="404" y="596">latency and status, per row</text>
+
+  <!-- Audit log -->
+  <rect x="700" y="460" width="250" height="150" rx="12" fill="#E2DDD8"/>
+  <text class="eyebrow eyebrow-dark" x="724" y="492">AUDIT</text>
+  <text class="title" x="724" y="521">system.access.audit</text>
+  <text class="body" x="724" y="549">Creates, grants, config</text>
+  <text class="body" x="724" y="570">changes, not per request</text>
+
+  <!-- External metadata -->
+  <rect x="990" y="460" width="210" height="150" rx="12" fill="#E2DDD8"/>
+  <text class="eyebrow eyebrow-dark" x="1014" y="492">REGISTER</text>
+  <text class="title" x="1014" y="521">External metadata</text>
+  <text class="body" x="1014" y="549">The model, named</text>
+  <text class="body" x="1014" y="570">in Unity Catalog</text>
+
+  <!-- Secondary edges -->
+  <line x1="520" y1="376" x2="520" y2="450" stroke="#BDB6AF" stroke-width="1.5" marker-end="url(#arrowAsh)"/>
+  <text class="edge-label" x="508" y="418" text-anchor="end">every request, incl. 429s</text>
+
+  <line x1="690" y1="376" x2="790" y2="450" stroke="#BDB6AF" stroke-width="1.5" marker-end="url(#arrowAsh)"/>
+  <text class="edge-label" x="752" y="410">config changes</text>
+
+  <line x1="1095" y1="452" x2="1400" y2="378" stroke="#BDB6AF" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text class="edge-label" x="1300" y="448">registered in UC</text>
+
+  <!-- Footer -->
+  <text class="mono" x="40" y="640">Source: live test, AWS us-west-2, Databricks Premium, 2026-11-24</text>
+  <text class="mono" x="1560" y="640" text-anchor="end">fireworks.ai</text>
+</svg>
+</body>
+</html>
