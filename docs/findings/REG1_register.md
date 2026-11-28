@@ -12,7 +12,7 @@ Command:
 
 ```
 databricks external-metadata create-external-metadata fireworks_model_deepseek_v4p1_flash_1017 OTHER model \
-  --url "https://app.fireworks.ai/models/deepseek-v4p1-flash-1017"
+  --url "https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017"
 ```
 
 Result (TESTED): created, id `9050e654-...`, `entity_type: model`, `system_type: OTHER`, owner = the

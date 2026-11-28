@@ -27,10 +27,12 @@ just the number." -> `22`.
 
 Caveats:
 
-- Custom providers cannot reference a Databricks secret or a UC service credential: `api_key.secret` is
-  an unknown field and create demands non-empty `plaintext`. UC service credentials exist only for Azure
-  OpenAI, Amazon Bedrock and Microsoft Foundry. The inline key is input-only and does not round-trip on
-  reads. TESTED.
+- The key can come from a Unity Catalog secret (TESTED 2026-11-27): create the secret with
+  `databricks secrets-uc create-secret`, then set `"api_key": {"secret_reference": {"name":
+  "secrets/<catalog>.<schema>.<secret>"}}`. A request through such a provider returned 200. Workspace secret
+  scopes can't be referenced, and other field names (`api_key.secret`, ...) are rejected with "plaintext must be a
+  non-empty inline value". An inline `plaintext` key also works; it is input-only and does not round-trip on
+  reads (TESTED 2026-11-24).
 - `allow_all_targets: false` is enforced: a model not on the provider's target list returns
   `403 "Model '...' is not configured on the custom model provider service ..."`. TESTED.
 - Calling the provider service directly (not through a model service) needs the header
